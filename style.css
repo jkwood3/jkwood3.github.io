@@ -1,12 +1,25 @@
+/* ===== Variables ===== */
 :root {
   --bg: #0f172a;
   --text: #e2e8f0;
   --accent: #38bdf8;
 }
 
+/* ===== Base ===== */
 * { box-sizing: border-box; margin: 0; }
 
+/* ===== Page layout (grid) ===== */
 body {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 0.3fr 2.4fr 0.3fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "nav nav nav"
+    ". header ."
+    ". main ."
+    ". footer .";
+
   font-family: system-ui, sans-serif;
   background-color: var(--bg);
   color: var(--text);
@@ -14,21 +27,69 @@ body {
 
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("images/snowscape1.jpeg");
+    url("images/snowscape1.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
+/* ===== Nav ===== */
 nav {
+  grid-area: nav;
   display: flex;
-  gap: 1.5rem;
+  justify-content: flex-end;
+  gap: 3rem;
   padding: 1rem 2rem;
 }
 nav a { color: var(--text); text-decoration: none; }
 nav a:hover { color: var(--accent); }
 .logo { font-weight: bold; margin-right: auto; }
+
+/* Projects dropdown */
+.dropdown { position: relative; }
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.dropdown-toggle:hover { color: var(--accent); }
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 12rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border-radius: 8px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  display: flex;
+}
+
+/* ===== Header ===== */
+header {
+  grid-area: header;
+  text-align: left;
+  padding: 2rem;
+  padding-top: 5rem;
+  padding-left: 10rem;
+}
+
+/* ===== Main ===== */
+main { grid-area: main; }
 
 .hero {
   max-width: 700px;
@@ -39,13 +100,93 @@ nav a:hover { color: var(--accent); }
 .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
 .hero p { margin: 1rem 0 2rem; opacity: 0.8; }
 
+/* ===== Buttons ===== */
 .button {
-  background: var(--accent);
-  color: var(--bg);
+  background: #2089b9;
+  color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
 }
 
-footer { text-align: center; padding: 2rem; opacity: 0.6; }
+/* ===== Footer ===== */
+footer {
+  grid-area: footer;
+  text-align: center;
+  padding: 2rem;
+  opacity: 0.6;
+}
+
+/* ===== Photo gallery ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.gallery figure { margin: 0; }
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+}
+
+.gallery figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* ===== Lightbox popup ===== */
+#lightbox {
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  width: min(90vw, 1400px);
+  max-width: none;
+  max-height: 94vh;
+  overflow-y: auto;            /* fallback for very short windows */
+  margin: auto;
+}
+
+#lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
+
+#lightbox .zoom-frame {
+  height: 62vh;
+  overflow: hidden;            /* clips the zoomed image to the frame */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;          /* stops the browser zooming the page on pinch */
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+#lightbox .lightbox-text {
+  max-height: 18vh;
+  overflow-y: auto;            /* long descriptions scroll in their own box */
+  margin-top: 0.75rem;
+  padding-right: 0.5rem;
+}
+
+#lightbox h2 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+
+#lightbox .description {
+  line-height: 1.5;
+  opacity: 0.9;
+}

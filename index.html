@@ -1,32 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jeremy Wood</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jeremy Wood</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <nav>
       <a href="index.html" class="logo">Jeremy Wood</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
+      <a href="photos.html">Photos</a>
+      <div class="dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">
+          Projects ▾
+        </button>
+        <div class="dropdown-menu">
+          <a href="project_one.html">Master's Thesis</a>
+          <a href="project_two.html">Project two</a>
+          <a href="project_three.html">Project three</a>
+        </div>
+      </div>
     </nav>
-  </header>
 
-  <main>
-    <section class="hero">
+    <header>
       <h1>Jeremy Wood</h1>
       <p>Snow Hydrology, Remote Sensing, Optical Properties of Snow</p>
-      <a href="projects.html" class="button">Cool Stuff</a>
-      <img src="images/snowscape1.jpeg" alt="Description of the photo">
-    </section>
-  </main>
+    </header>
 
-  <footer>
-    <p>&copy; 2026 Jeremy Wood</p>
-  </footer>
-  <script src="script.js"></script>
-</body>
+    <main>
+      <section class="hero">
+        <h1>About</h1>
+        <p>
+          My name is Jeremy and I am a current master's student in the Earth
+          Sciences department at Montana State University. My research focuses
+          on snow albedo, where I use UAV-based hyperspectral imagers to measure
+          the spectral reflectance of snowscapes. These values can be used to
+          model snow albedo, and by collecting data during Landsat and
+          Sentinel-2 overpasses, the same models can be applied to the satellite
+          imagery to estimate snow albedo over large areas, and be validated
+          with the hyperspectral data.
+        </p>
+        <a href="projects.html" class="button">Cool Stuff</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Jeremy Wood</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
 </html>
