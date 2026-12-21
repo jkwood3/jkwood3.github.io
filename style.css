@@ -149,7 +149,7 @@ footer {
   border: none;
   padding: 1rem;
   border-radius: 8px;
-  background: var(--bg);
+  background: #0e374a;
   color: var(--text);
   width: min(90vw, 1400px);
   max-width: none;
@@ -189,4 +189,79 @@ footer {
 #lightbox .description {
   line-height: 1.5;
   opacity: 0.9;
+}
+
+#lightbox:focus,
+#lightbox:focus-visible {
+  outline: none;
+}
+
+/* ===== Embedded Video ===== */
+iframe {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  display: block;
+  margin: 2rem auto;
+}
+
+/* ===== PDF viewer ===== */
+.pdf-viewer {
+  display: block;
+  height: 97vh;                              /* fits in the window, so you see a full page */
+  width: min(100%, calc(125vh * 8.5 / 11));   /* letter-page proportions */
+  margin: 2rem auto 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+}
+
+.pdf-viewer.short {
+  height: 75vh;
+}
+
+.pdf-link { text-align: center; margin-bottom: 2rem; }
+
+/* ===== Links ===== */
+main a,
+main a:visited {
+  color: var(--accent);
+}
+
+p a,
+p a:visited {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ===== Paragraph Spacing ===== */
+.space-after {
+  margin-bottom: 1.6em;   /* one blank line */
+}
+
+/* ===== Video Chapters ===== */
+.chapters {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto;
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chapters button {
+  background: #0e374a;
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.chapters button:hover {
+  background: var(--accent);
+  color: var(--bg);
 }

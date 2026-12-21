@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sensor Analysis</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">Jeremy Wood</a>
+      <a href="photos.html">Photos</a>
+      <a href="docs/JeremyWood_CV_public.pdf" target="_blank" rel="noopener" class="nav-button">CV</a>
+      
+      <div class="dropdown">
+        <button type="button" class="dropdown-toggle" aria-haspopup="true">
+          Projects ▾
+        </button>
+        <div class="dropdown-menu">
+          <a href="thesis.html">Master's Thesis</a>
+          <a href="solar_radiometer.html">Homemade Solar Radiometer</a>
+          <a href="sensor_analysis.html">Pika IR-L Sensor Analysis</a>
+        </div>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Pika IR-L Sensor Analysis Project</h1>
+      <p class="space-after">
+        This is a video from an MSU class: EELE 583 - Remote Sensing Systems with Dr. Joseph Shaw. The goal of this project was to
+        analyze a remote sensing system, including the purpose of it, a broad overview of how it works, analysis of the radiometric,
+        and spatial resolution, signal dynamic range, and signal-to-noise ratio, and an overview of calibration methods.
+      </p>
+      <p>
+        I chose the Pika IR-L for this assignment becuase it is one of the primary sensors that I use in my research. I wanted to have
+        a better grasp on both how this sensor in particular works, and more broadly how a hyperspectral imager works.
+      </p>
+    </header>
+
+    <main>
+      <iframe
+        id="yt-player"
+        src="https://www.youtube.com/embed/h8BmB6KrM4A?si=vJo9TUJpti0acVCm"
+        title="Describe the video here"
+        allow="
+          accelerometer;
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          gyroscope;
+          picture-in-picture;
+          web-share;
+        "
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+      <p>
+        Chapter Links:
+      </p>
+      <ul class="chapters">
+        <li><button type="button" data-time="0">Introduction</button></li>
+        <li><button type="button" data-time="182">Signal-to-noise Ratio</button></li>
+        <li><button type="button" data-time="479">Signal Dynamic Range</button></li>
+        <li><button type="button" data-time="529">Radiometric Resolution</button></li>
+        <li><button type="button" data-time="700">Spatial Resolution</button></li>
+        <li><button type="button" data-time="730">Radiometric Calibration</button></li>
+        <li><button type="button" data-time="785">Data Example</button></li>
+        <li><button type="button" data-time="1052">Conclusion</button></li>
+      </ul>
+      <script src="chapters.js"></script>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Jeremy Wood</p>
+    </footer>
+  </body>
+</html>
