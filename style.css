@@ -3,6 +3,7 @@
   --bg: #0f172a;
   --text: #e2e8f0;
   --accent: #38bdf8;
+  --page-pad: 5rem;
 }
 
 /* ===== Base ===== */
@@ -83,22 +84,23 @@ nav a:hover { color: var(--accent); }
 header {
   grid-area: header;
   text-align: left;
-  padding: 2rem;
-  padding-top: 5rem;
-  padding-left: 10rem;
+  padding: 5rem var(--page-pad) 2rem;   /* top, left/right, bottom */
 }
-
-/* ===== Main ===== */
-main { grid-area: main; }
 
 .hero {
   max-width: 700px;
-  margin: 6rem auto;
-  padding: 0 1.5rem;
-  text-align: center;
+  margin: 0;                /* was 6rem 0; adjust the vertical space to taste */
+  padding: 0;               /* was 0 1.5rem, which indented it further */
+  text-align: left;
 }
 .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
 .hero p { margin: 1rem 0 2rem; opacity: 0.8; }
+
+/* ===== Main ===== */
+main {
+  grid-area: main;
+  padding: 0 var(--page-pad);
+}
 
 /* ===== Buttons ===== */
 .button {
@@ -116,6 +118,15 @@ footer {
   text-align: center;
   padding: 2rem;
   opacity: 0.6;
+}
+
+/* ===== Profile Photo ===== */
+.profile-photo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* ===== Photo gallery ===== */
